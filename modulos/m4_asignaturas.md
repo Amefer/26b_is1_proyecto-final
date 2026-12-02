@@ -107,6 +107,8 @@ El módulo contempla:
 
 Representa las funciones principales del módulo y los actores que interactúan con ellas.
 
+Los flujos de los diagramas de actividades parten del **Menú principal** y desde ahí se accede al **Panel de Asignaturas/Materias** antes de seleccionar la funcionalidad correspondiente. Se considera que el actor cuenta con una sesión autenticada; la autenticación pertenece al **Módulo de Inicio de Sesión**
+
 **Código fuente:** [Archivo UML del diagrama de casos de uso](../docs/architecture/diagrams/e4_m4_asignaturas_casos_uso.uml)
 
 ![Diagrama de casos de uso del Módulo 4: Asignaturas/Materias](../docs/architecture/diagrams/e4_m4_asignaturas_casos_uso.png)
@@ -119,7 +121,48 @@ Representa los componentes que participan en las funcionalidades del módulo y s
 
 Representa el flujo de acciones y decisiones de cada funcionalidad. Se muestra un diagrama por cada caso de uso.
 
-Los flujos de los diagramas de actividades parten del **Menú principal** y desde ahí se accede al **Panel de Asignaturas/Materias** antes de seleccionar la funcionalidad correspondiente. Se considera que el actor cuenta con una sesión autenticada; la autenticación pertenece al **Módulo de Inicio de Sesión**.
+### UC07: Registrar asignatura
+
+**Código fuente:** [Diagrama de actividades UC07](../docs/architecture/diagrams/e4_m4_uc07_diagrama_actividad.uml)
+
+![Diagrama de actividades - UC07: Registrar asignatura](../docs/architecture/diagrams/e4_m4_uc07_diagrama_actividad.png)
+
+### UC08: Modificar asignatura
+
+**Código fuente:** [Diagrama de actividades UC08](../docs/architecture/diagrams/e4_m4_uc08_diagrama_actividad.uml)
+
+![Diagrama de actividades - UC08: Modificar asignatura](../docs/architecture/diagrams/e4_m4_uc08_diagrama_actividad.png)
+
+### UC09: Activar o desactivar asignatura
+
+**Código fuente:** [Diagrama de actividades UC09](../docs/architecture/diagrams/e4_m4_uc09_diagrama_actividad.uml)
+
+![Diagrama de actividades - UC09: Activar o desactivar asignatura](../docs/architecture/diagrams/e4_m4_uc09_diagrama_actividad.png)
+
+### UC10: Definir datos académicos
+
+**Código fuente:** [Diagrama de actividades UC10](../docs/architecture/diagrams/e4_m4_uc10_diagrama_actividad.uml)
+
+![Diagrama de actividades - UC10: Definir datos académicos](../docs/architecture/diagrams/e4_m4_uc10_diagrama_actividad.png)
+
+### UC11: Definir seriación
+
+**Código fuente:** [Diagrama de actividades UC11](../docs/architecture/diagrams/e4_m4_uc11_diagrama_actividad.uml)
+
+![Diagrama de actividades - UC11: Definir seriación](../docs/architecture/diagrams/e4_m4_uc11_diagrama_actividad.png)
+
+### UC12: Gestionar plan de estudios y mapa curricular
+
+**Código fuente:** [Diagrama de actividades UC12](../docs/architecture/diagrams/e4_m4_uc12_diagrama_actividad.uml)
+
+![Diagrama de actividades - UC12: Gestionar plan de estudios y mapa curricular](../docs/architecture/diagrams/e4_m4_uc12_diagrama_actividad.png)
+
+### UC13: Registrar temario de asignatura
+
+**Código fuente:** [Diagrama de actividades UC13](../docs/architecture/diagrams/e4_m4_uc13_diagrama_actividad.uml)
+
+![Diagrama de actividades - UC13: Registrar temario de asignatura](../docs/architecture/diagrams/e4_m4_uc13_diagrama_actividad.png)
+
 
 ## Alumno
 
