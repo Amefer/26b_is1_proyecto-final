@@ -519,3 +519,78 @@ Para conciliar el modelo entre equipos se proponen `idAsignatura` e `idPlan` com
 | **RNF04** | Integridad | El sistema deberá conservar la consistencia de la información académica al modificar asignaturas, seriaciones o el plan de estudios. |
 | **RNF05** | Disponibilidad | La información de las asignaturas deberá estar disponible para consulta durante los periodos en que los usuarios requieran acceder al sistema. |
 | **RNF06** | Mantenibilidad | La estructura del módulo deberá permitir actualizar asignaturas, planes de estudio y temarios sin afectar innecesariamente otros módulos. |
+
+Diccionario de datos: Módulo 4 – Asignaturas/Materias
+
+asignatura
+
+Campo	Tipo	Llave	Descripción
+id_asignatura	Número entero	PK	Identificador numérico de la asignatura.
+clave	Texto	UNIQUE	Clave institucional; identifica de forma única a la asignatura.
+nombre	Texto		Nombre oficial de la asignatura (obligatorio).
+estado	Estado (activa/inactiva)		Indica si está activa; al desactivarla se conserva su historial.
+
+plan_estudios
+
+Campo	Tipo	Llave	Descripción
+id_plan	Número entero	PK	Identificador numérico del plan.
+id_programa	Referencia	FK	Programa educativo al que pertenece.
+nombre	Texto		Nombre del plan (ej. ICO-F19).
+total_periodos	Número entero		Número de periodos del plan.
+
+asignatura_plan
+
+Campo	Tipo	Llave	Descripción
+id_plan	Número entero	PK, FK	Plan de estudios.
+id_asignatura	Número entero	PK, FK	Asignatura incorporada al plan.
+horas_teoricas	Número entero		Horas teóricas (≥ 0).
+horas_practicas	Número entero		Horas prácticas (≥ 0).
+total_horas	Número entero		Debe ser igual a horas teóricas + horas prácticas.
+creditos	Número entero		Créditos definidos en el plan.
+caracter	Catálogo		Obligatoria u optativa.
+tipo	Catálogo		Curso, taller o curso-taller.
+periodo_curricular	Catálogo		Periodo del plan (ej. séptimo); debe existir en el plan.
+id_area	Referencia	FK	Área curricular.
+id_nucleo	Referencia	FK	Núcleo de formación.
+
+seriacion
+
+Campo	Tipo	Llave	Descripción
+id_plan	Número entero	PK, FK	Plan en el que aplica la seriación.
+id_asignatura	Referencia a asignatura	PK, FK	U.A. consecuente (la que exige el requisito).
+id_antecedente	Referencia a asignatura	PK, FK	U.A. antecedente (debe acreditarse primero).
+
+area_curricular
+
+Campo	Tipo	Llave	Descripción
+id_area	Número entero	PK	Identificador del área.
+id_programa	Referencia	FK	Programa educativo que la define.
+nombre	Texto		Nombre del área (ej. Ciencias Sociales y Humanidades).
+
+nucleo_formacion
+
+Campo	Tipo	Llave	Descripción
+id_nucleo	Número entero	PK	Identificador del núcleo.
+id_plan	Número entero	FK	Plan que lo define.
+nombre	Texto		Básico, sustantivo o integral.
+
+espacio_academico
+
+Campo	Tipo	Llave	Descripción
+id_espacio	Número entero	PK	Identificador del espacio académico.
+nombre	Texto		Nombre del espacio.
+
+asignatura_espacio
+
+Campo	Tipo	Llave	Descripción
+id_asignatura	Número entero	PK, FK	Asignatura.
+id_espacio	Número entero	PK, FK	Espacio académico donde puede impartirse.
+
+temario
+
+Campo	Tipo	Llave	Descripción
+id_temario	Número entero	PK	Identificador del temario.
+id_asignatura	Número entero	FK	Asignatura asociada.
+tipo_recurso	Catálogo		Archivo o enlace institucional.
+ubicacion	Texto		Archivo o enlace del temario o programa de estudios.
+vigente	Sí/No		Indica el temario vigente; solo uno por asignatura.
