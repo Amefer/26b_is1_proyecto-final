@@ -8,15 +8,12 @@ skinparam roundcorner 12
 skinparam defaultFontName Arial
 skinparam defaultFontSize 12
 skinparam backgroundColor #FFFFFF
-
 skinparam ClassBackgroundColor #DCEBFC
 skinparam ClassBorderColor #356BA0
 skinparam ClassFontColor #1F3246
 skinparam ArrowColor #356BA0
-
 skinparam NoteBackgroundColor #FFF0BD
 skinparam NoteBorderColor #DBA83F
-
 skinparam linetype ortho
 skinparam nodesep 45
 skinparam ranksep 55
@@ -33,7 +30,6 @@ together {
 
   enum EstadoSeleccion {
     EN_PREPARACION
-    DESCARTADA
     CONFIRMADA
   }
 }
@@ -47,7 +43,6 @@ together {
     + agregarGrupo(idGrupo: int): boolean
     + quitarGrupo(idGrupo: int): void
     + validarSeleccion(): boolean
-    + descartar(): void
   }
 
   class DetalleSeleccion {
@@ -105,18 +100,13 @@ together {
 ServicioInscripciones -[hidden]down-> SeleccionPreliminar
 SeleccionPreliminar -[hidden]down-> Inscripcion
 
-
 SeleccionPreliminar "1" *-- "0..*" DetalleSeleccion : contiene
 Inscripcion "1" *-- "1..*" DetalleInscripcion : contiene
-
 SeleccionPreliminar "1" ..> "0..1" Inscripcion : origina
-
 
 ServicioInscripciones ..> SeleccionPreliminar : gestiona
 ServicioInscripciones ..> ValidadorInscripcion : solicita validacion
 ServicioInscripciones ..> Inscripcion : registra y consulta
-
-
 ValidadorInscripcion ..> SeleccionPreliminar : valida grupos
 ValidadorInscripcion ..> Inscripcion : verifica duplicados
 
