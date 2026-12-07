@@ -4,6 +4,18 @@
 
 # I. Introducción
 
+El presente proyecto tiene como finalidad realizar el análisis, especificación y modelado de un sistema de control escolar, como parte de la materia de Ingeniería de Software I.
+
+La propuesta surge de la necesidad de mejorar la organización y administración de los procesos académicos y administrativos de la UAEMéx, considerando las problemáticas que pueden presentarse en la gestión de alumnos, asignaturas, profesores, inscripciones, periodos escolares, grupos, aulas, horarios y registro de calificaciones.
+
+El sistema de control escolar propuesto busca centralizar la información y establecer una organización adecuada de los diferentes procesos que intervienen en la administración académica, mediante la división de sus funcionalidades en módulos relacionados entre sí.
+
+Asimismo, se contempla la participación de distintos usuarios, como alumnos, profesores, coordinadores, personal administrativo, directivos y administradores del sistema, quienes tendrán diferentes responsabilidades y niveles de acceso de acuerdo con las funciones que desempeñan dentro de la institución.
+
+El desarrollo del proyecto comprende la identificación de necesidades, definición de requerimientos funcionales y no funcionales, delimitación del alcance y elaboración de modelos UML que permitan representar el comportamiento, estructura y organización del sistema propuesto.
+
+Es importante mencionar que este proyecto se enfoca exclusivamente en la documentación y especificación del sistema, por lo que no contempla su programación, construcción o implementación.
+
 # II. Contexto del proyecto
 
 {TODO diagrama de contexto del proyecto png}
@@ -95,17 +107,66 @@ Código fuente: [e6_er_calificaciones_catalogo.uml](./docs/architecture/diagrams
 - 
 - [Módulo 2: Inscripciones](modulos/m2_inscripciones.md)
 - 
-- [Módulo 4: Asignaturas/Materias](./modulos/m4_asignaturas.md)
+- [Módulo 4: Asignaturas/Materias](./docs/modulos/m4_asignaturas.md)
 - [Módulo 5: Calendario de Exámenes](./modulos/m5_calendarioExs.md)
 -
 -
 - [Módulo 8: Aulas](./modulos/m8_Aulas.md)
+- [Módulo Registro de calificaciones (Equipo 6)](./modulos/m8_calificaciones.md)
+- [Módulo Catálogo de exámenes (Equipo 6)](./modulos/m9_catalogo_examenes.md)
+
 ## Autenticación y autorización
 
 {TODO - tabla de aginacion de permisos roles versus modulos}
 
 # Abreviaturas
+- **RF** — Requerimiento Funcional.
+- **RNF** — Requerimiento No Funcional.
+- **UC** — Caso de Uso (*Use Case*).
+- **UML** — Lenguaje Unificado de Modelado (*Unified Modeling Language*).
+- **ER** — Entidad-Relación.
+- **NP** — No Presentó (ausencia del alumno en una evaluación o periodo).
+- **TS** — Título de Suficiencia (examen extraordinario de última instancia).
+- **ID** — Identificador único de registro.
+
+| Sigla | Significado en el proyecto |
+| --- | --- |
+| UML | Lenguaje Unificado de Modelado (*Unified Modeling Language*). |
+| RF | Requerimiento funcional. Identifica una función o comportamiento del sistema. |
+| RNF | Requerimiento no funcional. Identifica una condición o restricción, por ejemplo, de seguridad. |
+| CU / UC | Caso de uso (*use case*). Identifica una interacción que permite a un actor alcanzar un objetivo. |
+| DCU | Diagrama de casos de uso. Muestra los actores y los casos en los que participan. |
+| DCL | Diagrama de clases. Muestra las clases del modelo y sus relaciones. |
+| DCO | Diagrama de componentes. Muestra componentes y sus dependencias. |
+| DAC | Diagrama de actividades. Muestra el flujo de acciones y decisiones. |
+| DSE | Diagrama de secuencia. Muestra el orden de los mensajes entre participantes de un escenario. |
+| DES | Diagrama de estados. Muestra los estados de un objeto y las transiciones entre ellos. |
 
 # Nomenclaturas
+- **Documentos de módulo:** `modulos/m<N>_<nombre_modulo>.md` en minúsculas con guion bajo (por ejemplo, `m8_calificaciones.md`, `m9_catalogo_examenes.md`).
+- **Diagramas de casos de uso del módulo:** `modulos/resources/imgs/<modulo>_casos_uso.png` y su fuente en `modulos/resources/uml/<modulo>/casos_uso.puml`.
+- **Diagramas por caso de uso:** `modulos/resources/imgs/<modulo>/uc<NN>_<accion>_<tipo>.png` (tipos: `actividades`, `secuencia`, `componentes`) y fuente `.puml` en `uml/<modulo>/`.
+- **Diagramas de estados:** `modulos/resources/imgs/<modulo>/estados_<entidad>.png` y fuente `.puml` en `uml/<modulo>/`.
+- **Diagramas generales del equipo en arquitectura:** `docs/architecture/diagrams/e<equipo>_<tema>.uml` y `.png` (por ejemplo, `e6_clases_calificaciones_catalogo.png`, `e6_er_calificaciones_catalogo.png`).
+- **Requerimientos:** `RF-01`, `RF-02`… para funcionales; `RNF-01`, `RNF-02`… para no funcionales.
+- **Casos de uso:** `UC-01`, `UC-02`… dentro de cada módulo.
+
+| Convención | Uso |
+| --- | --- |
+| `n0`, `n1`, `n2` | Nivel del modelo. `n0` corresponde al sistema completo, `n1` a un módulo y `n2` a modelos de detalle, que también pueden abarcar varios módulos. |
+| `m<N>` | Identificador de módulo en los nombres de diagramas. Por ejemplo, `m3` identifica Profesores. Usa el identificador del módulo que documentas. |
+| `RF-01`, `RNF-01` | Identificadores de requerimientos. En las referencias entre módulos, indica también el módulo al que pertenecen. |
+| `UC1`, `UC01`, `CU01`, `cu01` | Variantes de identificación de casos de uso. Cita el identificador tal como aparece en la ficha del módulo. En los nombres de los diagramas por caso se usa el sufijo `cu` seguido de dos dígitos. |
+| `.md`, `.wsd`, `.png` | Markdown para documentación, PlantUML para la fuente del diagrama e imagen PNG para su consulta. La fuente y la imagen de un diagrama comparten el nombre base. |
+
+En los nombres de diagramas se usan minúsculas y guiones para separar nivel, ámbito y tipo de diagrama. Si el diagrama corresponde a un caso de uso o describe los estados de un objeto, agrega el identificador del caso o el nombre del objeto al final.
+
+| Archivo | Cómo se lee |
+| --- | --- |
+| [`n0-sistema-actores.wsd`](./docs/architecture/diagrams/nivel-0-contexto/n0-sistema-actores.wsd) | Modelo de actores de todo el sistema. |
+| [`n1-m6-calificaciones-dse-cu03.wsd`](./docs/architecture/diagrams/nivel-1-modulos/n1-m6-calificaciones-dse-cu03.wsd) | Secuencia del caso `UC03`, Cerrar acta, en Calificaciones. |
+| [`n2-m6-m9-datos.wsd`](./docs/architecture/diagrams/nivel-2-especiales/n2-m6-m9-datos.wsd) | Modelo de datos compartido entre Calificaciones y Catálogo de exámenes. |
+
+Usa los nombres del modelo general de actores para los roles compartidos. Por ejemplo, escribe **Profesor** de forma consistente en fichas y diagramas. Conserva las especializaciones documentadas, como **Profesor aplicador**, cuando el modelo distinga el rol. Nombra los casos de uso con un verbo en infinitivo y su objeto, como **Registrar profesor**. Usa un mismo término para cada concepto compartido en casos de uso, diagramas y diccionario de datos.
 
 # Referencias bibliográficas
