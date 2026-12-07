@@ -296,23 +296,37 @@ Identifica al Personal de Control Escolar como responsable de las operaciones ad
 
 ---
 
+
 ## 5.2. Diagrama de contexto de nivel 1
 
-El diagrama de contexto debe representar las interacciones entre Periodo y los actores y módulos que consultan o administran su información.
+El diagrama de contexto representa la interacción del Módulo Periodo con los actores y los módulos externos del Sistema de Control Escolar.
 
-Entre las relaciones relevantes se encuentran:
+Incluye los siguientes elementos:
 
-- Personal de Control Escolar: administra periodos y ventanas.
-- Profesor: consulta información de periodos y ventanas de captura.
-- Alumno: consulta información de periodos y ventanas de inscripción.
-- Inscripciones: consulta el periodo activo y la ventana de inscripción.
-- Calificaciones: consulta las ventanas de captura correspondientes.
+- Interfaz Web.
+- API REST.
+- Gestión de periodos escolares.
+- Consulta de periodos activos e históricos.
+- Gestión de ventanas de captura.
+- Gestión de ventanas de inscripción.
+- Base de datos de periodos y ventanas.
 
-**Estado documental:** se identificó una imagen de contexto anterior en el repositorio, pero no existe todavía un par normalizado de archivos `.wsd` y `.png` de nivel 1 para este módulo.
+El Módulo Periodo proporciona información de fechas, estados y ventanas a los módulos que la requieren.
 
-No se incorpora un enlace hasta validar y organizar el diagrama definitivo.
+Inscripciones consulta el periodo activo y la ventana de inscripción para verificar si el trámite puede realizarse.
 
----
+Calificaciones consulta las ventanas de captura para determinar cuándo está permitida la captura de resultados.
+
+El Catálogo de Exámenes proporciona la clasificación utilizada para las ventanas de captura.
+
+**Código fuente:**
+
+[n1_m10_periodo_contexto.wsd](../docs/architecture/diagrams/nivel-1-modulos/n1_m10_periodo_contexto.wsd)
+
+**Diagrama:**
+
+![Diagrama de contexto de nivel 1 de Periodo](../docs/architecture/diagrams/nivel-1-modulos/n1_m10_periodo_contexto.png)
+
 
 ## 5.3. Diagrama de componentes
 
