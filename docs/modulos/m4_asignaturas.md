@@ -149,16 +149,13 @@ El diagrama de casos de uso muestra qué funciones ofrece el módulo y qué acto
 
 ![Diagrama de casos de uso del Módulo 4: Asignaturas/Materias](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dcu.png)
 
+## Diagrama de componentes
 
+Representa la estructura del módulo de Asignaturas y Materias, mostrando sus componentes principales y las relaciones e interacciones entre ellos.
 
+**Código fuente:** [Ver código fuente UML](../docs/architecture/diagrams/e4_m4_diagrama_componentes.puml)
 
-# Diagrama de componentes
-
-El diagrama de componentes muestra los servicios del módulo, el repositorio académico y la base de datos. Distingue la consulta curricular, la administración de asignaturas y la gestión de temarios.
-
-**Código fuente:** [Diagrama de componentes del Módulo 4](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dco.wsd)
-
-![Diagrama de componentes - Módulo 4: Asignaturas/Materias](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dco.png)
+![Diagrama de componentes](../docs/architecture/diagrams/e4_m4_diagrama_componentes.png)
 
 Cada vista individual muestra los componentes que participan en un caso de uso.
 
@@ -330,63 +327,64 @@ El alumno consulta opciones para el siguiente periodo escolar. El sistema excluy
 
 ![Diagrama de actividades - CU-03: Consultar asignaturas sugeridas](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dac-cu03.png)
 
-## Gestión académica
+## Coordinador de la carrera
 
-### CU-07: Registrar asignatura
+### UC07: Registrar asignatura
 
-El Coordinador académico registra una nueva asignatura después de validar los datos requeridos y comprobar que su clave no esté duplicada.
+El coordinador de la carrera registra la información de una nueva asignatura para incorporarla al catálogo académico.
 
-**Código fuente:** [Diagrama de actividades CU-07](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dac-cu07.wsd)
+**Código fuente:** [Diagrama de actividades UC07](../docs/architecture/diagrams/e4_m4_uc07_diagrama_actividad.uml)
 
-![Diagrama de actividades - CU-07: Registrar asignatura](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dac-cu07.png)
+![Diagrama de actividades - UC07: Registrar asignatura](../docs/architecture/diagrams/e4_m4_uc07_diagrama_actividad.png)
 
-### CU-08: Modificar asignatura
+### UC08: Modificar asignatura
 
-El Coordinador académico modifica la información general de una asignatura existente conservando sus relaciones y antecedentes no modificados.
+El coordinador de la carrera consulta y modifica la información académica de una asignatura previamente registrada.
 
-**Código fuente:** [Diagrama de actividades CU-08](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dac-cu08.wsd)
+**Código fuente:** [Diagrama de actividades UC08](../docs/architecture/diagrams/e4_m4_uc08_diagrama_actividad.uml)
 
-![Diagrama de actividades - CU-08: Modificar asignatura](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dac-cu08.png)
+![Diagrama de actividades - UC08: Modificar asignatura](../docs/architecture/diagrams/e4_m4_uc08_diagrama_actividad.png)
 
-### CU-09: Activar o desactivar asignatura
+### UC09: Activar o desactivar asignatura
 
-El Coordinador académico cambia el estado de una asignatura sin eliminar su información histórica.
+El coordinador de la carrera cambia el estado de una asignatura seleccionada para habilitarla o deshabilitarla dentro del catálogo.
 
-**Código fuente:** [Diagrama de actividades CU-09](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dac-cu09.wsd)
+**Código fuente:** [Diagrama de actividades UC09](../docs/architecture/diagrams/e4_m4_uc09_diagrama_actividad.uml)
 
-![Diagrama de actividades - CU-09: Activar o desactivar asignatura](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dac-cu09.png)
+![Diagrama de actividades - UC09: Activar o desactivar asignatura](../docs/architecture/diagrams/e4_m4_uc09_diagrama_actividad.png)
 
-### CU-10: Definir datos académicos
+### UC10: Definir datos académicos
 
-El Coordinador académico selecciona el plan y la asignatura incorporada antes de definir su carga y clasificación académica. Si el plan está vigente, los cambios se preparan en una nueva versión.
+El coordinador de la carrera establece o actualiza los datos académicos de una asignatura, como créditos, horas y periodo escolar.
 
-**Código fuente:** [Diagrama de actividades CU-10](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dac-cu10.wsd)
+**Código fuente:** [Diagrama de actividades UC10](../docs/architecture/diagrams/e4_m4_uc10_diagrama_actividad.uml)
 
-![Diagrama de actividades - CU-10: Definir datos académicos](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dac-cu10.png)
+![Diagrama de actividades - UC10: Definir datos académicos](../docs/architecture/diagrams/e4_m4_uc10_diagrama_actividad.png)
 
-### CU-11: Definir seriación
+### UC11: Definir seriación
 
-El Coordinador académico establece las relaciones de antecedente o consecuente entre asignaturas y el sistema valida su consistencia.
+El coordinador de la carrera establece las relaciones de seriación entre las asignaturas, indicando las materias antecedentes y consecuentes.
 
-**Código fuente:** [Diagrama de actividades CU-11](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dac-cu11.wsd)
+**Código fuente:** [Diagrama de actividades UC11](../docs/architecture/diagrams/e4_m4_uc11_diagrama_actividad.uml)
 
-![Diagrama de actividades - CU-11: Definir seriación](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dac-cu11.png)
+![Diagrama de actividades - UC11: Definir seriación](../docs/architecture/diagrams/e4_m4_uc11_diagrama_actividad.png)
 
-### CU-12: Gestionar plan de estudios y mapa curricular
+### UC12: Gestionar plan de estudios y mapa curricular
 
-El Coordinador académico agrega o reorganiza incorporaciones por semestre. Un plan vigente se conserva y los cambios se preparan en otra versión; ninguna incorporación con referencias históricas se elimina.
+El coordinador de la carrera organiza y actualiza las asignaturas que integran el plan de estudios y su distribución en el mapa curricular.
 
-**Código fuente:** [Diagrama de actividades CU-12](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dac-cu12.wsd)
+**Código fuente:** [Diagrama de actividades UC12](../docs/architecture/diagrams/e4_m4_uc12_diagrama_actividad.uml)
 
-![Diagrama de actividades - CU-12: Gestionar plan de estudios y mapa curricular](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dac-cu12.png)
+![Diagrama de actividades - UC12: Gestionar plan de estudios y mapa curricular](../docs/architecture/diagrams/e4_m4_uc12_diagrama_actividad.png)
 
-### CU-13: Registrar temario de asignatura
+### UC13: Registrar temario de asignatura
 
-El Coordinador académico registra una nueva versión del temario. El sistema conserva la anterior y actualiza la vigencia de ambas en una sola operación.
+El coordinador de la carrera registra el temario de una asignatura seleccionada, incorporando los contenidos académicos correspondientes.
 
-**Código fuente:** [Diagrama de actividades CU-13](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dac-cu13.wsd)
+**Código fuente:** [Diagrama de actividades UC13](../docs/architecture/diagrams/e4_m4_uc13_diagrama_actividad.uml)
 
-![Diagrama de actividades - CU-13: Registrar temario de asignatura](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dac-cu13.png)
+![Diagrama de actividades - UC13: Registrar temario de asignatura](../docs/architecture/diagrams/e4_m4_uc13_diagrama_actividad.png)
+
 
 # Diagrama de secuencia
 
@@ -501,6 +499,115 @@ El Coordinador académico proporciona el archivo o enlace institucional. El sist
 **Código fuente:** [Diagrama de secuencia CU-13](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dse-cu13.wsd)
 
 ![Diagrama de secuencia - CU-13: Registrar temario de asignatura](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dse-cu13.png)
+# Diagrama de secuencia
+
+Representa el orden de interacción entre los actores y componentes del sistema. Se muestra un diagrama por cada caso de uso.
+TODO-Falta informacion para complementar el resto de la informacion.
+
+### UC01: Consultar avance curricular
+
+El alumno consulta su avance curricular para conocer las asignaturas cursadas, aprobadas y pendientes de su plan de estudios.
+
+**Código fuente:** [Ver código fuente UML](../docs/architecture/diagrams/01_consultar_avance_curricular.uml)
+
+![Diagrama de secuencia UC01](../docs/architecture/diagrams/01_consultar_avance_curricular.png)
+
+### UC02: Consultar mapa curricular
+
+El alumno consulta el mapa curricular para visualizar la organización y distribución de las asignaturas de su carrera.
+
+**Código fuente:** [Ver código fuente UML](../docs/architecture/diagrams/02_consultar_mapa_curricular.uml)
+
+![Diagrama de secuencia UC02](../docs/architecture/diagrams/02_consultar_mapa_curricular.png)
+
+### UC03: Consultar asignaturas sugeridas
+
+El alumno consulta las asignaturas sugeridas de acuerdo con su avance curricular y las materias que puede cursar.
+
+**Código fuente:** [Ver código fuente UML](../docs/architecture/diagrams/03_consultar_asignaturas_sugeridas.uml)
+
+![Diagrama de secuencia UC03](../docs/architecture/diagrams/03_consultar_asignaturas_sugeridas.png)
+
+### UC04: Buscar y filtrar asignaturas
+
+El alumno o docente busca y filtra asignaturas para localizar información específica dentro del catálogo académico.
+
+**Código fuente:** [Ver código fuente UML](../docs/architecture/diagrams/04_buscar_filtrar_asignaturas.uml)
+
+![Diagrama de secuencia UC04](../docs/architecture/diagrams/04_buscar_filtrar_asignaturas.png)
+
+### UC05: Consultar temario de asignatura
+
+El alumno o docente consulta el temario de una asignatura seleccionada para conocer los contenidos académicos correspondientes.
+
+**Código fuente:** [Ver código fuente UML](../docs/architecture/diagrams/05_consultar_temario_asignatura.uml)
+
+![Diagrama de secuencia UC05](../docs/architecture/diagrams/05_consultar_temario_asignatura.png)
+
+### UC06: Consultar información de asignatura
+
+El alumno o docente consulta la información académica registrada de una asignatura seleccionada.
+
+**Código fuente:** [Ver código fuente UML](../docs/architecture/diagrams/06_consultar_informacion_asignatura.uml)
+
+![Diagrama de secuencia UC06](../docs/architecture/diagrams/06_consultar_informacion_asignatura.png)
+
+### UC07: Definir seriación
+
+El coordinador de la carrera establece las relaciones de seriación entre las asignaturas para definir los requisitos previos de cada materia.
+
+**Código fuente:** [Ver código fuente UML](../docs/architecture/diagrams/07_definir_seriacion.uml)
+
+![Diagrama de secuencia UC07](../docs/architecture/diagrams/07_definir_seriacion.png)
+
+### UC08: Definir datos académicos
+
+El coordinador de la carrera registra o actualiza los datos académicos correspondientes a una asignatura.
+
+**Código fuente:** [Ver código fuente UML](../docs/architecture/diagrams/08_definir_datos_academicos.uml)
+
+![Diagrama de secuencia UC08](../docs/architecture/diagrams/08_definir_datos_academicos.png)
+
+### UC09: Activar/desactivar asignatura
+
+El coordinador de la carrera modifica el estado de una asignatura para habilitarla o deshabilitarla dentro del catálogo académico.
+
+**Código fuente:** [Ver código fuente UML](../docs/architecture/diagrams/09_activar_desactivar_asignatura.uml)
+
+![Diagrama de secuencia UC09](../docs/architecture/diagrams/09_activar_desactivar_asignatura.png)
+
+### UC10: Modificar asignaturas
+
+El coordinador de la carrera consulta y actualiza la información de una asignatura previamente registrada.
+
+**Código fuente:** [Ver código fuente UML](../docs/architecture/diagrams/10_modificar_asignatura.uml)
+
+![Diagrama de secuencia UC10](../docs/architecture/diagrams/10_modificar_asignatura.png)
+
+### UC11: Registrar asignatura
+
+El coordinador de la carrera registra una nueva asignatura e ingresa la información necesaria para incorporarla al catálogo académico.
+
+**Código fuente:** [Ver código fuente UML](../docs/architecture/diagrams/11_registrar_asignatura.uml)
+
+![Diagrama de secuencia UC11](../docs/architecture/diagrams/11_registrar_asignatura.png)
+
+### UC12: Registrar temario asignatura
+
+El coordinador de la carrera registra el temario de una asignatura seleccionada para documentar sus contenidos académicos.
+
+**Código fuente:** [Ver código fuente UML](../docs/architecture/diagrams/12_registrar_temario_asignatura.uml)
+
+![Diagrama de secuencia UC12](../docs/architecture/diagrams/12_registrar_temario_asignatura.png)
+
+### UC13: Gestionar plan de estudios y mapa curricular
+
+El coordinador de la carrera administra el plan de estudios y organiza las asignaturas que conforman el mapa curricular.
+
+**Código fuente:** [Ver código fuente UML](../docs/architecture/diagrams/13_gestionar_plan_estudios_mapa_curricular.uml)
+
+![Diagrama de secuencia UC13](../docs/architecture/diagrams/13_gestionar_plan_estudios_mapa_curricular.png)
+
 
 # Diagrama de estados
 
