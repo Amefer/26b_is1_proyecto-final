@@ -1,44 +1,41 @@
 @startuml
-!pragma layout smetana
-title Estados de la Ventana de Inscripción
+skinparam dpi 200
+title Diagrama de Estados - Ventana de Inscripción
 
 skinparam shadowing false
+skinparam backgroundColor #FFFFFF
 skinparam defaultFontName Arial
 skinparam defaultFontSize 13
-skinparam roundCorner 12
-skinparam ArrowColor #444444
-skinparam stateBackgroundColor #EAF2FB
-skinparam stateBorderColor #2F5D8A
-skinparam noteBackgroundColor #FFF7E6
-skinparam noteBorderColor #B7791F
+skinparam roundcorner 12
 
-state "Programada" as Programada
-state "Abierta" as Abierta
-state "Cerrada" as Cerrada
+skinparam ArrowColor #356BA0
+skinparam ArrowFontColor #1F3246
 
-[*] --> Programada : el Administrador configura\nlas fechas de inscripción
+skinparam stateBackgroundColor #DCEBFC
+skinparam stateBorderColor #356BA0
+skinparam stateFontColor #1F3246
 
-Programada --> Abierta : inicia la ventana\n[fecha actual >= inicio]
+skinparam noteBackgroundColor #FFF0BD
+skinparam noteBorderColor #DBA83F
 
-Abierta --> Cerrada : termina la ventana\n[fecha actual >= fin]
+hide empty description
+
+state "PROGRAMADA" as Programada
+state "HABILITADA" as Habilitada
+state "CERRADA" as Cerrada
+
+[*] --> Programada : Configurar fechas
+
+Programada --> Habilitada : Inicia la ventana\n[fecha actual >= inicio]
+
+Habilitada --> Cerrada : Finaliza la ventana\n[fecha actual >= fin]
 
 Cerrada --> [*]
 
-note right of Programada
-  Las fechas están definidas,
-  pero todavía no se permiten
-  inscripciones.
-end note
-
-note right of Abierta
+note bottom of Habilitada
   El módulo Inscripciones
-  puede aceptar solicitudes
+  puede procesar solicitudes
   de alumnos autorizados.
 end note
 
-note right of Cerrada
-  No se permiten nuevas
-  inscripciones ordinarias
-  dentro de esta ventana.
-end note
 @enduml
