@@ -1,0 +1,108 @@
+
+@startuml
+skinparam dpi 200
+title Nivel 1 - Modulo 10: Periodo
+
+left to right direction
+skinparam dpi 180
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam defaultTextAlignment center
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontColor #1F3246
+skinparam ArrowColor #356BA0
+skinparam ArrowFontColor #1F3246
+
+skinparam componentStyle rectangle
+skinparam componentBackgroundColor #DCEBFC
+skinparam componentBorderColor #356BA0
+skinparam rectangleBorderColor #356BA0
+skinparam databaseBorderColor #DBA83F
+skinparam noteBackgroundColor #FFF0BD
+skinparam noteBorderColor #DBA83F
+
+skinparam nodesep 35
+skinparam ranksep 40
+
+actor "Personal de\nControl Escolar" as CE
+actor "Profesor" as PROF
+actor "Alumno" as AL
+
+component "Usuarios /\nInicio de Sesion" as USU #DCEBFC
+component "Catalogo de\nExamenes" as CAT #DCEBFC
+component "Inscripciones" as INS #DCEBFC
+component "Calificaciones" as CAL #DCEBFC
+component "Calendario de\nExamenes" as EXA #DCEBFC
+component "Alumnos" as MAL #DCEBFC
+
+frame "Sistema de Gestion Academica\nModulo 10: Periodo" {
+
+  rectangle "Interfaz Web\nFront-end" as UI #D6EAF8
+
+  rectangle "API REST\nBack-end" as API #D6EAF8
+
+  frame "Subsistemas funcionales" {
+
+    rectangle "Gestion de periodos\nCU01 - CU02 - CU04" as GES #EBF5FB
+
+    rectangle "Consulta de periodos\nCU03" as CON #EBF5FB
+
+    rectangle "Gestion de ventanas\nde captura - CU05" as CAP #EBF5FB
+
+    rectangle "Gestion de ventanas\nde inscripcion - CU06" as VEN #EBF5FB
+  }
+
+  database "BD Periodos\ny Ventanas" as BD #FFF0BD
+}
+
+CE --> UI : registrar, activar,\nfinalizar y configurar
+
+PROF --> UI : consultar periodos\ny ventanas de captura
+
+AL --> UI : consultar periodos\ny ventanas de inscripcion
+
+UI --> API : HTTPS / REST
+
+API --> USU : validar sesion\ny permisos
+
+API --> GES : administrar\nperiodos
+
+API --> CON : consultar vigente\ne historicos
+
+API --> CAP : configurar ventanas\nde captura
+
+API --> VEN : configurar ventanas\nde inscripcion
+
+GES --> BD : registrar y actualizar\nperiodos
+
+CON --> BD : consultar\nperiodos
+
+CAP --> BD : guardar ventanas\nde captura
+
+VEN --> BD : guardar ventanas\nde inscripcion
+
+
+CAP --> CAT : consultar tipos\nde examen
+
+INS --> API : consultar periodo activo\ny ventana de inscripcion
+
+CAL --> API : consultar periodo\ny ventana de captura
+
+EXA --> API : consultar datos\ndel periodo
+
+MAL --> API : consultar periodo\nvigente o historico
+
+note bottom of BD
+  Almacena solo periodos
+  escolares y sus ventanas.
+end note
+
+note bottom of VEN
+  Periodo define las fechas;
+  Inscripciones valida y
+  registra las materias.
+end note
+
+@enduml
